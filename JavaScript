@@ -59,4 +59,18 @@
   if (location.hash.startsWith('#oeuvre-')) {
     requestAnimationFrame(focusModal);
   }
+
+document.querySelectorAll('a[data-oeuvre]').forEach(function (lien) {
+  lien.addEventListener('click', function () {
+    var titre = lien.getAttribute('data-oeuvre');
+    var message = document.getElementById('contact-message');
+    var sujet = document.getElementById('contact-subject');
+    if (message) {
+      message.value = "Bonjour, je souhaite obtenir plus d'informations sur l'œuvre « " + titre + " ».";
+    }
+    if (sujet) {
+      sujet.value = "Demande - " + titre;
+    }
+  });
+});
 })();
