@@ -1375,8 +1375,10 @@ scroll-margin-top: 110px;
 
 #contact-form {
     width: min(100%, 340px);
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: 10px;
+    margin-top: 1rem;
 }
 
 #contact-form label {
@@ -1384,9 +1386,12 @@ scroll-margin-top: 110px;
     font: 9px/1.3 var(--mono);
     letter-spacing: .08em;
     text-transform: uppercase;
+    color: var(--butter);
+    opacity: .85;
 }
 
-#contact-form input,
+#contact-form input[type="text"],
+#contact-form input[type="email"],
 #contact-form textarea {
     width: 100%;
     padding: 10px 12px;
@@ -1395,10 +1400,7 @@ scroll-margin-top: 110px;
     background: transparent;
     color: var(--butter);
     font: 12px/1.4 var(--mono);
-}
-
-#contact-form textarea {
-    resize: vertical;
+    transition: border-color .2s ease, background .2s ease;
 }
 
 #contact-form input::placeholder,
@@ -1406,18 +1408,42 @@ scroll-margin-top: 110px;
     color: rgba(255, 229, 164, .65);
 }
 
-#contact-form button {
-    margin-top: 8px;
-    padding: 12px 0;
+#contact-form input:hover,
+#contact-form textarea:hover {
+    border-color: var(--butter);
+}
+
+#contact-form input:focus,
+#contact-form textarea:focus {
+    outline: none;
+    border-color: var(--butter);
+    background: rgba(255, 229, 164, .08);
+}
+
+#contact-form textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+#contact-form button[type="submit"] {
+    margin-top: 10px;
+    padding: 14px 16px;
     display: flex;
     justify-content: space-between;
-    border: 0;
-    border-bottom: 1px solid currentColor;
-    background: transparent;
-    color: var(--butter);
+    align-items: center;
+    border: 1px solid var(--butter);
+    background: var(--butter);
+    color: var(--wine);
     cursor: pointer;
     font: 10px/1 var(--mono);
+    letter-spacing: .11em;
     text-transform: uppercase;
+    transition: background .2s ease, color .2s ease;
+}
+
+#contact-form button[type="submit"]:hover {
+    background: transparent;
+    color: var(--butter);
 }
 
 #contact-form input:focus-visible,
@@ -1425,4 +1451,11 @@ scroll-margin-top: 110px;
 #contact-form button:focus-visible {
     outline: 2px solid var(--butter);
     outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+    #contact-form {
+        width: 100%;
+        max-width: 420px;
+    }
 }
